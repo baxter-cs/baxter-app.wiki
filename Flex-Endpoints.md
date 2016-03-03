@@ -103,3 +103,17 @@
             * String `status`:
                 * `success` if the task is successfully deleted
                 * `error` if the task is unseccessfully deleted
+
+* `/verifyLogin`
+    * Short Description: Endpoint used for verifying the validity of a uuid
+    * Accepted Methods: `POST`
+    * Content-Type: `application/json`
+    * Parameters:
+        * `uuid`
+            * A string containing the user's uuid
+    * Response:
+        * JsonObject `response`:
+            * String `response`:
+                * `valid uuid` self explained
+                * `invalid uuid` self explained
+                * `missing` if any of the required parameters are missing
