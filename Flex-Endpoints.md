@@ -16,3 +16,12 @@
         * `mTeam` (Optional)
             * A String containing the team ID of the task owner, only required when `mOwner` == `team`
     * Response:
+        * JsonObject `response`
+            * String `response`:
+                * Will be `added personal task` if a personal task is successfully added
+                * Will be `Added the task!` if a team task is successfully added
+                * Will be `missing` if `mTeam` is missing when `mOwner` == `team`
+                * Will be `missing` if any of the required parameters are missing
+            * String `status`:
+                * Will be `success` if a task is successfully added
+                * Will be `error` is a task is unsuccessfully added for any reason.
