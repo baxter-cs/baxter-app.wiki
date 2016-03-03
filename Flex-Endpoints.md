@@ -14,4 +14,5 @@
         * `mOwner`
             * A string containing the intended owner of the task. Should be `personal` if the user is supposed to own the task, or `team` if a team is supposed to own the task
         * `mTeam` (Optional)
-            * A Stirng cont
+            * A String containing the team ID of the task owner, only required when `mOwner` == `team`
+    * Response:
