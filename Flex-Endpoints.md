@@ -9,6 +9,8 @@
             * A string containing the new task's title.
         * `mDescription`
             * A string containing the new task's description
+        * `mAssignee`
+            * A string containing the new task's Assignee
         * `mDueDate`
             * A string containing the new task's due date (in the format of SimpleDateFormat)
         * `mOwner`
@@ -147,3 +149,28 @@
                         * The task's id
                     * String `mTaskStatus`
                         * The task's status (`To Do`, `In Process`, `Done`)
+
+* `/updateTask`
+    * Short Description: Used to update a task's details
+    * Accepted methods: `POST`
+    * Content-Type: `application/json`
+    * Parameters:
+        * `uuid`
+            * A string containing the user's uuid. Will be checked to see if it's a valid uuid with BAuth.
+        * `mTask`
+            * A string containing the updated task's title.
+        * `mDescription`
+            * A string containing the updated task's description
+        * `mAssignee`
+            * A string containing the updated task's Assignee
+        * `mDueDate`
+            * A string containing the updated task's due date (in the format of SimpleDateFormat)
+    * Response:
+        * JsonObject `response`
+            * String `response`:
+                * Will be `success` if the task is successfully updated
+                * Will be `You don't own this task or this task does not exist` self explained
+                * Will be `missing` if any of the required parameters are missing
+            * String `status`:
+                * Will be `success` if a task is successfully updated/modified
+                * Will be `error` if a task is unsuccessfully updated/modified for any reason
