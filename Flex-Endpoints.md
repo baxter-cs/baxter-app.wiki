@@ -84,3 +84,22 @@
                         * The task's id
                     * String `mTaskStatus`
                         * The task's status (`To Do`, `In Process`, `Done`)
+
+* `/deleteTask`
+    * Short Description: Endpoint used for deleting tasks
+    * Accepted Methods: `POST`
+    * Content-Type: `application/json`
+    * Parameters:
+        * `mID`
+            * A string containing the task's id (The task is the task you want to delete)
+        * `uuid`
+            * A string containing the user's uuid
+    * Response:
+        * JsonObject `response`:
+            * String `response`:
+                * `deleted task` if the task is successfully deleted
+                * `You don't own this task or this task does not exist!` self explained
+                * `missing` if any of the required parameters are missing
+            * String `status`:
+                * `success` if the task is successfully deleted
+                * `error` if the task is unseccessfully deleted
