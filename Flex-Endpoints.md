@@ -174,3 +174,20 @@
             * String `status`:
                 * Will be `success` if a task is successfully updated/modified
                 * Will be `error` if a task is unsuccessfully updated/modified for any reason
+
+* `/joinTeam`
+    * Short Description: Used to join a team
+    * Accepted methods: `POST`
+    * Content-Type: `application/json`
+    * Parameters:
+        * `uuid`
+            * A string containing the user's uuid. Will be checked to see if it's a valid uuid with BAuth.
+        * `tID`
+            * A string containing the id of the team you want to join
+    * Response:
+        * JsonObject `response`
+            * String `response`:
+                * Will be `success` if you successfully join the team
+                * Will be `freeJoin is not enabled` Currently you can only join teams with free join enabled.
+                * Will be `missing` if any of the required parameters are missing
+                * Will be `invalid uuid` if the uuid is invalid
