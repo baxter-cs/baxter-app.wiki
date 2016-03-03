@@ -117,3 +117,33 @@
                 * `valid uuid` self explained
                 * `invalid uuid` self explained
                 * `missing` if any of the required parameters are missing
+
+* `/refreshTask`
+    * Short Description: Returns the info for a specified task
+    * Accepted methods: `POST`
+    * Content-Type: `application/json`
+    * Parameters:
+        * `mID`
+            * A string containing the id of the task
+        * `uuid`
+            * A string containing the user's uuid
+    * Response:
+        * JsonObject `response`:
+            * String `status`:
+                * Will be `success` if the task is successfully returned
+                * Will be `error` if the task is unsuccessfully return for any reason
+            * Array `tasks`:
+                * Description: An array with 1 object. You should loop through the array indices
+                * JsonObject `taskInfo`:
+                    * String `mTask`
+                        * The task title
+                    * String `mDescription`
+                        * The task description
+                    * String `mAssignee`
+                        * The user the task is assigned to
+                    * String `mDueDate`
+                        * The due date for the task
+                    * String `mID`
+                        * The task's id
+                    * String `mTaskStatus`
+                        * The task's status (`To Do`, `In Process`, `Done`)
